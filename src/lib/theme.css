@@ -1,0 +1,160 @@
+/* Design tokens: the sales portal palette. Override these CSS variables to theme every component. */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.ui-light, .ui-light *)));
+
+@theme inline {
+  --color-primary: var(--ui-primary);
+  --color-primary-hover: var(--ui-primary-hover);
+  --color-primary-soft: var(--ui-primary-soft);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-accent: var(--ui-accent);
+  --color-success: var(--ui-success);
+  --color-warning: var(--ui-warning);
+  --color-danger: var(--ui-danger);
+  --color-info: var(--ui-info);
+  --color-layout: var(--ui-bg-layout);
+  --color-surface: var(--ui-surface);
+  --color-surface-soft: var(--ui-surface-soft);
+  --color-surface-raised: var(--ui-surface-raised);
+  --color-line: var(--ui-border);
+  --color-line-soft: var(--ui-border-soft);
+  --color-body: var(--ui-text);
+  --color-heading: var(--ui-heading);
+  --color-muted: var(--ui-text-secondary);
+  --color-sidebar: var(--ui-sidebar-bg);
+  --font-sans: var(--ui-font-sans);
+  --font-display: var(--ui-font-display);
+}
+
+:root {
+  /* Brand (sales portal theme1) */
+  --ui-primary: #155dfc;
+  --ui-primary-hover: #1447e6;
+  --ui-primary-soft: #eff6ff;
+  --ui-primary-foreground: #ffffff;
+  --ui-accent: #fa8c15;            /* sidebar active / highlights */
+  --ui-success: #52c41a;
+  --ui-warning: #fa8c16;
+  --ui-danger: #f5222d;
+  --ui-info: #1890ff;
+
+  /* Surfaces & text */
+  --ui-bg-layout: #f8f9fa;
+  --ui-surface: #ffffff;
+  --ui-surface-soft: #f8fafd;      /* table header, card / modal footer */
+  --ui-surface-raised: #f1f4f9;    /* hover, sorted column */
+  --ui-border: #e4e9f2;
+  --ui-border-soft: #eef2f7;
+  --ui-text: #545454;
+  --ui-text-secondary: #8c8c8c;
+  --ui-heading: #222222;
+  --ui-table-text: #22324d;
+  --ui-table-head: #5b6b85;
+  --ui-row-hover: #fafbfe;
+  --ui-row-selected: #eef4ff;
+
+  /* Sidebar (navy card, orange active) */
+  --ui-sidebar-bg: #003366;
+  --ui-sidebar-text: #c9d6ea;
+  --ui-sidebar-muted: #9fb3d1;
+  --ui-sidebar-accent: #fa8c15;
+
+  /* Shape & size */
+  --ui-radius: 6px;                /* borderRadiusLG; inputs 5px, small 4px */
+  --ui-radius-sm: 4px;
+  --ui-radius-card: 20px;          /* floating content panel + sidebar card */
+  --ui-control-h: 36px;
+  --ui-control-h-lg: 42px;
+  --ui-shadow-card: 0 0 5px 5px rgba(0, 0, 0, 0.03);
+
+  --ui-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark palette (sales portal dark.js) */
+.dark {
+  --ui-primary: #2b7fff;
+  --ui-primary-hover: #51a2ff;
+  --ui-primary-soft: #13314d;
+  --ui-info: #2b7fff;
+  --ui-bg-layout: #0b1220;
+  --ui-surface: #131b26;
+  --ui-surface-soft: #151d29;
+  --ui-surface-raised: #1d2430;
+  --ui-border: #273241;
+  --ui-border-soft: #252f3d;
+  --ui-text: #e7edf5;
+  --ui-text-secondary: #a3b1c6;
+  --ui-heading: #f2f6fb;
+  --ui-table-text: #e7edf5;
+  --ui-table-head: #a3b1c6;
+  --ui-row-hover: #1d2430;
+  --ui-row-selected: #13314d;
+  --ui-sidebar-bg: #0d1626;
+}
+
+/* A part that stays light on a dark page (a light landing page, a theme preview). Brand colours are kept. */
+.ui-light {
+  color-scheme: light;
+  --ui-bg-layout: #f8f9fa;
+  --ui-surface: #ffffff;
+  --ui-surface-soft: #f8fafd;
+  --ui-surface-raised: #f1f4f9;
+  --ui-border: #e4e9f2;
+  --ui-border-soft: #eef2f7;
+  --ui-text: #545454;
+  --ui-text-secondary: #8c8c8c;
+  --ui-heading: #222222;
+  --ui-table-text: #22324d;
+  --ui-table-head: #5b6b85;
+  --ui-row-hover: #fafbfe;
+  --ui-row-selected: #eef4ff;
+}
+
+/* ── Dashboard motion ─────────────────────────────────────────── */
+@keyframes ui-shimmer { 100% { transform: translateX(100%); } }
+@keyframes ui-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@keyframes ui-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ui-dash { from { stroke-dasharray: 0 100; } }
+@keyframes ui-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ui-fade-in { from { opacity: 0; } }
+@keyframes ui-radar-in { from { opacity: 0; transform: scale(0.6); } }
+@keyframes ui-grow-y { from { transform: scaleY(0); } }
+@keyframes ui-grow-x { from { transform: scaleX(0); } }
+@keyframes ui-zoom-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes ui-slide-right { from { transform: translateX(100%); } }
+@keyframes ui-slide-left { from { transform: translateX(-100%); } }
+@keyframes ui-slide-up { from { transform: translateY(100%); } }
+@keyframes ui-shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes ui-dot { 0%, 80%, 100% { transform: scale(0.5); opacity: 0.35; } 40% { transform: scale(1); opacity: 1; } }
+@keyframes ui-bars { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes ui-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+
+/* ── FX (unique components, landing) ─────────────────────────── */
+@keyframes fx-jelly { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.18, 0.82); } 45% { transform: scale(0.88, 1.12); } 60% { transform: scale(1.06, 0.94); } 75% { transform: scale(0.98, 1.02); } }
+@keyframes fx-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes fx-ripple { from { transform: translate(-50%, -50%) scale(0); opacity: 0.45; } to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+@keyframes fx-shine { from { transform: translateX(-160%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+@keyframes fx-glitch-a { 0%, 100% { clip-path: inset(0 0 70% 0); transform: translate(-2px, -1px); } 25% { clip-path: inset(40% 0 30% 0); transform: translate(2px, 1px); } 50% { clip-path: inset(75% 0 5% 0); transform: translate(-1px, 2px); } 75% { clip-path: inset(15% 0 55% 0); transform: translate(1px, -2px); } }
+@keyframes fx-glitch-b { 0%, 100% { clip-path: inset(65% 0 0 0); transform: translate(2px, 1px); } 33% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, -1px); } 66% { clip-path: inset(45% 0 25% 0); transform: translate(1px, 2px); } }
+@keyframes fx-pan { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+@keyframes fx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes fx-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes fx-marquee-y { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes fx-blink { 50% { opacity: 0; } }
+@keyframes fx-wave { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-0.28em); } 50% { transform: translateY(0.06em); } }
+@keyframes fx-aurora { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 33% { transform: translate(8%, -6%) rotate(40deg) scale(1.15); } 66% { transform: translate(-6%, 6%) rotate(-20deg) scale(0.95); } 100% { transform: translate(0, 0) rotate(0deg) scale(1); } }
+@keyframes fx-meteor { 0% { transform: rotate(215deg) translateX(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: rotate(215deg) translateX(-600px); opacity: 0; } }
+@keyframes fx-beam { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes fx-text-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes fx-blur-in { from { opacity: 0; filter: blur(12px); transform: translateY(0.3em); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes fx-letter-in { from { opacity: 0; transform: translateY(0.8em) rotate(8deg); } to { opacity: 1; transform: none; } }
+@keyframes fx-word-in { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@keyframes fx-word-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-100%); } }
+@keyframes fx-orbit { from { transform: rotate(0deg) translateX(var(--orbit, 120px)) rotate(0deg); } to { transform: rotate(360deg) translateX(var(--orbit, 120px)) rotate(-360deg); } }
+@keyframes fx-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes fx-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+/* Inline SVG/style animations can't use motion-safe:, so they carry .ui-anim */
+@media (prefers-reduced-motion: reduce) {
+  .ui-anim, .ui-anim * { animation: none !important; transition: none !important; }
+}

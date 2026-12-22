@@ -1,0 +1,7 @@
+/* Compiled into dist/styles.css for apps that don't run Tailwind. Free core only. */
+@import "tailwindcss" source(none);
+@source "./components";
+@source "./dashboard";
+@source "./utils";
+@import "./theme.css";
+@import "./vibes.css";
