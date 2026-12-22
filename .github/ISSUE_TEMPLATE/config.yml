@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and showcase
+    url: https://github.com/malik-mueez/composa-kit/discussions
+    about: Ask how to do something, or share what you built with Composa.
+  - name: Docs and live previews
+    url: https://www.composa.site/components
+    about: Every component with a live preview and copy-paste code.
