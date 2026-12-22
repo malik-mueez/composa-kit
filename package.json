@@ -1,6 +1,6 @@
 {
   "name": "composa-kit",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "React + Tailwind v4 component library: 100+ accessible, typed components (forms, tables, charts, overlays, navigation) with dark mode, RTL and zero runtime dependencies. Dashboards, apps and landing pages in Composa Pro.",
   "type": "module",
   "license": "MIT",

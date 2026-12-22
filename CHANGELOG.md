@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 (2026-12-22)
 
 - **A new look for Composa.** Composa has a new logo, new colours and a new typeface. The mark is a C built like a page layout, and the last block completes the screen. Nothing changes in your project: the package is still `composa-kit`, and the default component theme is the same. (The small `BuiltWith` credit now shows the new mark.) Logo files, colours and rules: [/docs/brand](https://composa.site/docs/brand).
 - Cascader, rebuilt in its own file: arrow keys across levels, `showSearch` over every path with highlight, `multiple` with partly-checked parents and removable tags (`maxTagCount`), `changeOnSelect`, `expandTrigger="hover"`, `loadData` for on-demand levels, `allowClear`, `disabled` options and a `label`.
