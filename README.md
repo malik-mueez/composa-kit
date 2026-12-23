@@ -2,7 +2,7 @@
 
 <a href="https://www.composa.site"><img src="https://www.composa.site/readme/banner.svg" alt="Composa: React UI that looks finished" width="100%"></a>
 
-![npm](https://img.shields.io/npm/v/composa-kit?color=FF6B1A) ![0 runtime deps](https://img.shields.io/badge/runtime%20deps-0-10b981) ![0 axe issues](https://img.shields.io/badge/axe%20issues-0-10b981) ![Tailwind v4](https://img.shields.io/badge/Tailwind-v4-38bdf8) ![MCP](https://img.shields.io/badge/MCP-ready-8b5cf6)
+![npm](https://img.shields.io/npm/v/composa-kit?color=FF6B1A) [![GitHub stars](https://img.shields.io/github/stars/malik-mueez/composa-kit?style=flat&color=FF6B1A&label=GitHub%20stars)](https://github.com/malik-mueez/composa-kit) ![0 runtime deps](https://img.shields.io/badge/runtime%20deps-0-10b981) ![0 axe issues](https://img.shields.io/badge/axe%20issues-0-10b981) ![Tailwind v4](https://img.shields.io/badge/Tailwind-v4-38bdf8) ![MCP](https://img.shields.io/badge/MCP-ready-8b5cf6)
 
 **Free React + Tailwind components for dashboards and web apps.** Forms, tables, charts, overlays, navigation and loaders, themed with CSS variables, in light and dark. No runtime dependencies besides React.
 
