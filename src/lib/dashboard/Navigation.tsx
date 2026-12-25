@@ -1,5 +1,7 @@
 import { Fragment, useState, type ReactNode } from "react";
 import { cn } from "../utils/cn";
+import { useLocale } from "../components/Locale";
+import { toDigits } from "../utils/locale";
 import { Icon, renderIcon, type IconName } from "./icons";
 import { DropdownMenu, type MenuItem } from "./Overlays";
 
@@ -258,7 +260,7 @@ export function Stepper({ steps, current, onChange, variant = "horizontal", clas
       <div className={className}>
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-base font-semibold text-zinc-900 dark:text-white">{steps[current]?.title}</span>
-          <span className="shrink-0 text-xs font-medium text-zinc-500">Step {current + 1} of {steps.length}</span>
+          <span className="shrink-0 text-xs font-medium text-zinc-500">Step {num(current + 1)} of {num(steps.length)}</span>
         </div>
         <div className="mt-3 flex gap-1.5">
           {steps.map((s, i) => (
