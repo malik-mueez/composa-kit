@@ -1,5 +1,7 @@
 import { Fragment, useState, type ReactNode } from "react";
 import { cn } from "../utils/cn";
+import { useLocale } from "../components/Locale";
+import { toDigits } from "../utils/locale";
 import { Icon, renderIcon, type IconName } from "./icons";
 import { DropdownMenu, type MenuItem } from "./Overlays";
 
@@ -253,12 +255,14 @@ export interface StepperProps {
 }
 
 export function Stepper({ steps, current, onChange, variant = "horizontal", className }: StepperProps) {
+  const { digits } = useLocale();
+  const num = (n: number) => toDigits(String(n), digits);
   if (variant === "compact")
     return (
       <div className={className}>
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-base font-semibold text-zinc-900 dark:text-white">{steps[current]?.title}</span>
-          <span className="shrink-0 text-xs font-medium text-zinc-500">Step {current + 1} of {steps.length}</span>
+          <span className="shrink-0 text-xs font-medium text-zinc-500">Step {num(current + 1)} of {num(steps.length)}</span>
         </div>
         <div className="mt-3 flex gap-1.5">
           {steps.map((s, i) => (
@@ -290,7 +294,7 @@ export function Stepper({ steps, current, onChange, variant = "horizontal", clas
                 state === "done" && "bg-primary text-primary-foreground",
                 state === "current" && "bg-primary text-primary-foreground ring-4 ring-primary/20",
                 state === "todo" && "border-2 border-zinc-200 bg-white text-zinc-400 dark:border-zinc-700 dark:bg-zinc-900")}>
-              {state === "done" ? <Icon name="check" size={16} strokeWidth={3} /> : i + 1}
+              {state === "done" ? <Icon name="check" size={16} strokeWidth={3} /> : num(i + 1)}
             </button>
             <div className={cn(vertical ? "pt-1" : "mt-2 px-1 sm:mt-1 sm:ms-3 sm:min-w-0 sm:pe-3")}>
               <p className={cn("text-sm font-semibold whitespace-nowrap", state === "todo" ? "text-zinc-400" : "text-zinc-900 dark:text-white")}>{s.title}</p>
