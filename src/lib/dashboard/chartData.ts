@@ -42,3 +42,10 @@ export function linearFit(pts: [number, number][]) {
   const slope = sxx ? sxy / sxx : 0;
   return { slope, intercept: my - slope * mx, r: sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0 };
 }
+
+/** Arrow keys walk the points; RTL flips left/right so "forward" follows reading order. */
+export function chartKeyStep(key: string, n: number, rtl: boolean, cur: number | null) {
+  const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
+  const c = cur ?? -1;
+  return key === fwd ? Math.min(n - 1, c + 1) : key === back ? Math.max(0, c < 0 ? 0 : c - 1) : key === "Home" ? 0 : key === "End" ? n - 1 : key === "Escape" ? null : undefined;
+}

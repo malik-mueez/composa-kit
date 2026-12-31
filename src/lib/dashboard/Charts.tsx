@@ -2,9 +2,9 @@ import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, 
 import { Tr, useTr } from "../utils/i18n";
 import { cn } from "../utils/cn";
 import { sankeyLayout, squarify, type SankeyLink, type SankeyNode } from "./chartLayout";
-import { downsample, linearFit, toCsv, type Datum } from "./chartData";
+import { chartKeyStep, downsample, linearFit, toCsv, type Datum } from "./chartData";
 // The helpers moved to chartData.ts and chartLayout.ts (#50) stay importable from here, as before
-export { downsample, linearFit, toCsv, sankeyLayout, squarify };
+export { chartKeyStep, downsample, linearFit, toCsv, sankeyLayout, squarify };
 export type { Datum, SankeyLink, SankeyNode };
 export type { TreemapRect } from "./chartLayout";
 
@@ -203,13 +203,6 @@ function useRtl(ref: { current: HTMLElement | null }) {
   return rtl;
 }
 
-/** Arrow keys walk the points (mirrored in RTL), Home/End jump, Escape clears. */
-/** Which point a key moves to: a number, null (Escape clears) or undefined (key not handled). */
-export function chartKeyStep(key: string, n: number, rtl: boolean, cur: number | null): number | null | undefined {
-  const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
-  const c = cur ?? -1;
-  return key === fwd ? Math.min(n - 1, c + 1) : key === back ? Math.max(0, c < 0 ? 0 : c - 1) : key === "Home" ? 0 : key === "End" ? n - 1 : key === "Escape" ? null : undefined;
-}
 function navKeys(n: number, rtl: boolean, hover: number | null, set: (i: number | null) => void) {
   return (e: KeyboardEvent<HTMLElement>) => {
     const next = chartKeyStep(e.key, n, rtl, hover);
